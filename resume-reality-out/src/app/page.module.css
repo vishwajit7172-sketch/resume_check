@@ -1,0 +1,546 @@
+.app {
+  width: 100%;
+  max-width: 420px;
+  min-height: 100vh;
+  background: var(--bg);
+  margin: 0 auto;
+  position: relative;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 32px 24px 48px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─ Typography ─────────────────────────────────────────────── */
+
+.eyebrow {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--txt);
+}
+
+.h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--txt);
+  line-height: 1.2;
+}
+
+.subtext {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+.sectionTitle {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--txt);
+  margin-bottom: 4px;
+}
+
+.sectionSub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+/* ─ Buttons ─────────────────────────────────────────────────── */
+
+.btnPrimary {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  background: var(--txt);
+  color: var(--bg);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btnPrimary:hover { background: #CBD5F0; transform: translateY(-1px); }
+.btnPrimary:active { transform: translateY(0); }
+
+.btnOutline {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  background: transparent;
+  color: var(--txt);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btnOutline:hover { border-color: var(--dim); background: var(--card); }
+
+.btnRed {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  background: var(--red);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btnRed:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* ─ Landing ─────────────────────────────────────────────────── */
+
+.formStack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: auto;
+}
+
+.uploadZone {
+  border: 1.5px dashed var(--border);
+  border-radius: 16px;
+  padding: 40px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.uploadZone:hover { border-color: var(--blue); background: rgba(61,142,255,0.04); }
+.uploadDragging { border-color: var(--blue); background: rgba(61,142,255,0.08); }
+.uploadDone { border-color: var(--green); border-style: solid; }
+
+.uploadIcon { font-size: 24px; margin-bottom: 12px; }
+.uploadTitle { font-size: 15px; font-weight: 500; color: var(--txt); margin-bottom: 4px; }
+.uploadSub { font-size: 12px; color: var(--dim); }
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--dim);
+  font-size: 13px;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.resumeTextarea {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  color: var(--txt);
+  font-size: 13px;
+  resize: none;
+  height: 140px;
+  outline: none;
+  line-height: 1.6;
+  transition: border-color 0.2s;
+}
+.resumeTextarea:focus { border-color: var(--blue); }
+.resumeTextarea::placeholder { color: var(--dim); }
+
+/* ─ Roles ────────────────────────────────────────────────────── */
+
+.roleGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.roleCard {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--txt);
+  background: var(--card);
+  text-align: left;
+  transition: all 0.15s;
+}
+.roleCard:hover { border-color: var(--blue); background: rgba(61,142,255,0.06); }
+.roleSelected { border-color: var(--blue) !important; background: rgba(61,142,255,0.12) !important; }
+
+.roleInput {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  color: var(--txt);
+  font-size: 15px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.roleInput:focus { border-color: var(--blue); }
+.roleInput::placeholder { color: var(--dim); }
+
+/* ─ Loading ──────────────────────────────────────────────────── */
+
+.loaderWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 32px;
+}
+
+.spinner {
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--border);
+  border-top-color: var(--txt);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loadSteps { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+
+.loadStep {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--dim);
+  transition: color 0.4s;
+}
+.stepDone { color: var(--txt); }
+.stepActive { color: var(--txt); }
+
+.stepDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dim);
+  flex-shrink: 0;
+  transition: background 0.4s;
+}
+.stepDone .stepDot { background: var(--green); }
+.stepActive .stepDot { background: var(--amber); animation: pulse 1s infinite; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ─ Nav ──────────────────────────────────────────────────────── */
+
+.navBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.backBtn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--txt);
+  transition: all 0.2s;
+}
+.backBtn:hover { border-color: var(--dim); }
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--card);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+/* ─ Result Score ─────────────────────────────────────────────── */
+
+.scoreCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 0;
+  gap: 12px;
+}
+
+.scoreBig {
+  font-family: 'Syne', sans-serif;
+  font-size: 96px;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+}
+
+.scoreLabel {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 20px;
+  display: inline-block;
+}
+.labelRed { background: rgba(255,59,59,0.15); color: var(--red); }
+.labelAmber { background: rgba(245,166,35,0.15); color: var(--amber); }
+.labelGreen { background: rgba(0,214,143,0.15); color: var(--green); }
+
+.rankTxt {
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 4px;
+  line-height: 1.6;
+}
+
+/* ─ Breakdown ────────────────────────────────────────────────── */
+
+.progWrap { display: flex; flex-direction: column; gap: 16px; }
+
+.progRow { display: flex; flex-direction: column; gap: 6px; }
+
+.progHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.progName { font-size: 13px; color: var(--muted); }
+.progScore { font-size: 13px; font-weight: 500; color: var(--txt); }
+
+.progTrack {
+  height: 5px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progFill {
+  height: 100%;
+  border-radius: 99px;
+}
+
+.totalCard {
+  margin-top: 24px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.totalNum {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+}
+
+/* ─ Feedback ─────────────────────────────────────────────────── */
+
+.feedbackList { display: flex; flex-direction: column; gap: 10px; }
+
+.feedbackItem {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--red);
+  border-radius: 10px;
+}
+
+.feedbackIcon {
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--red);
+  font-weight: 700;
+}
+
+.feedbackTxt {
+  font-size: 14px;
+  color: var(--txt);
+  line-height: 1.55;
+}
+
+/* ─ Gap ──────────────────────────────────────────────────────── */
+
+.matchCard {
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.matchBig {
+  font-family: 'Syne', sans-serif;
+  font-size: 40px;
+  font-weight: 800;
+}
+
+.gapSections { display: flex; flex-direction: column; gap: 8px; }
+
+.gapRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.gapSkill { font-size: 14px; color: var(--txt); }
+
+.gapStatus {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+.gapMissing { background: rgba(255,59,59,0.12); color: var(--red); }
+.gapHave { background: rgba(0,214,143,0.12); color: var(--green); }
+
+/* ─ Action ───────────────────────────────────────────────────── */
+
+.actionList { display: flex; flex-direction: column; gap: 16px; }
+
+.actionStep {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.stepNum {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--txt);
+  flex-shrink: 0;
+  font-family: 'Syne', sans-serif;
+}
+
+.stepTxt {
+  font-size: 14px;
+  color: var(--txt);
+  line-height: 1.6;
+  padding-top: 4px;
+}
+
+.redNote {
+  margin-top: 20px;
+  padding: 14px;
+  background: rgba(255,59,59,0.06);
+  border: 1px solid rgba(255,59,59,0.2);
+  border-radius: 10px;
+}
+
+/* ─ Paywall ──────────────────────────────────────────────────── */
+
+.paywallCard {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.perk {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--muted);
+  padding: 6px 0;
+}
+
+.perkDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  flex-shrink: 0;
+}
+
+.priceRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.priceBig {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+/* ─ Final ────────────────────────────────────────────────────── */
+
+.finalBtn {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--txt);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.2s;
+}
+.finalBtn:hover { border-color: var(--dim); background: var(--surface); }

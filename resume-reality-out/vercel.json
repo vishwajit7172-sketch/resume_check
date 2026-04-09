@@ -1,0 +1,11 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "outputDirectory": ".next",
+  "env": {
+    "ANTHROPIC_API_KEY": "@anthropic-api-key",
+    "RAZORPAY_KEY_ID": "@razorpay-key-id",
+    "RAZORPAY_KEY_SECRET": "@razorpay-key-secret",
+    "NEXT_PUBLIC_RAZORPAY_KEY_ID": "@razorpay-key-id"
+  }
+}
